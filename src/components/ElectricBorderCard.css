@@ -1,0 +1,319 @@
+/* Electric Border Card CSS Variables */
+
+:root {
+    /* Silver (default) */
+    --electric-border-color: #c0c0c0;
+    --electric-light-color: #e8e8e8;
+    --electric-gradient-color: rgba(192, 192, 192, 0.4);
+    --electric-neutral-900: oklch(0.185 0 0);
+    --electric-bright: #e8e8e8;
+    --electric-medium: #a8a8a8;
+    --electric-dark: #808080;
+}
+
+
+/* SVG positioning */
+
+.electric-svg-container {
+    position: absolute;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+
+/* Card container */
+
+.electric-card-container {
+    padding: 2px;
+    border-radius: 24px;
+    position: relative;
+    background: linear-gradient(-30deg, var(--electric-gradient-color), transparent, var(--electric-gradient-color)), linear-gradient(to bottom, var(--electric-neutral-900), var(--electric-neutral-900));
+}
+
+
+/* Color Variants */
+
+.electric-silver {
+    --electric-border-color: #c0c0c0;
+    --electric-light-color: #e8e8e8;
+    --electric-gradient-color: rgba(192, 192, 192, 0.4);
+    --electric-bright: #e8e8e8;
+    --electric-glow-1: rgba(192, 192, 192, 0.6);
+    --electric-glow-2: rgba(192, 192, 192, 0.8);
+}
+
+.electric-gold {
+    --electric-border-color: #d4af37;
+    --electric-light-color: #ffd700;
+    --electric-gradient-color: rgba(212, 175, 55, 0.4);
+    --electric-bright: #ffe066;
+    --electric-glow-1: rgba(212, 175, 55, 0.6);
+    --electric-glow-2: rgba(255, 215, 0, 0.8);
+}
+
+.electric-blue {
+    --electric-border-color: #4a90d9;
+    --electric-light-color: #60a5fa;
+    --electric-gradient-color: rgba(74, 144, 217, 0.4);
+    --electric-bright: #93c5fd;
+    --electric-glow-1: rgba(74, 144, 217, 0.6);
+    --electric-glow-2: rgba(96, 165, 250, 0.8);
+}
+
+.electric-purple {
+    --electric-border-color: #9b59b6;
+    --electric-light-color: #a855f7;
+    --electric-gradient-color: rgba(155, 89, 182, 0.4);
+    --electric-bright: #c084fc;
+    --electric-glow-1: rgba(155, 89, 182, 0.6);
+    --electric-glow-2: rgba(168, 85, 247, 0.8);
+}
+
+
+/* Inner container */
+
+.electric-inner-container {
+    position: relative;
+}
+
+
+/* Border layers */
+
+.electric-border-outer {
+    border: 2px solid var(--electric-glow-1, rgba(192, 192, 192, 0.5));
+    border-radius: 24px;
+    padding-right: 4px;
+    padding-bottom: 4px;
+}
+
+.electric-main-card {
+    border-radius: 24px;
+    border: 2px solid var(--electric-border-color);
+    margin-top: -4px;
+    margin-left: -4px;
+}
+
+
+/* Glow effects */
+
+.electric-glow-layer-1 {
+    border: 2px solid var(--electric-glow-1, rgba(192, 192, 192, 0.6));
+    border-radius: 24px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+.electric-glow-layer-2 {
+    border: 2px solid var(--electric-glow-2, var(--electric-light-color));
+    border-radius: 24px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+
+/* Overlay effects */
+
+.electric-overlay-1 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    opacity: 1;
+    mix-blend-mode: overlay;
+    transform: scale(1.1);
+    filter: blur(16px);
+    background: linear-gradient(-30deg, var(--electric-bright), transparent 30%, transparent 70%, var(--electric-bright));
+    pointer-events: none;
+}
+
+.electric-overlay-2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    transform: scale(1.1);
+    filter: blur(16px);
+    background: linear-gradient(-30deg, var(--electric-bright), transparent 30%, transparent 70%, var(--electric-bright));
+    pointer-events: none;
+}
+
+
+/* Background glow */
+
+.electric-background-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    filter: blur(32px);
+    transform: scale(1.1);
+    opacity: 0.3;
+    z-index: -1;
+    background: linear-gradient(-30deg, var(--electric-bright), transparent, var(--electric-border-color));
+    pointer-events: none;
+}
+
+
+/* Content container */
+
+.electric-content-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Content sections */
+
+.electric-content-top {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    padding-bottom: 12px;
+    height: 100%;
+}
+
+.electric-content-bottom {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    padding-top: 12px;
+}
+
+
+/* Scrollbar glass component (Badge) */
+
+.electric-scrollbar-glass {
+    background: radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.04);
+    position: relative;
+    transition: background 0.3s ease;
+    border-radius: 14px;
+    width: fit-content;
+    height: fit-content;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.electric-scrollbar-glass:hover {
+    background: radial-gradient(47.2% 50% at 50.39% 88.37%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%), rgba(255, 255, 255, 0.08);
+}
+
+.electric-scrollbar-glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1px;
+    background: linear-gradient( 150deg, rgba(255, 255, 255, 0.48) 16.73%, rgba(255, 255, 255, 0.08) 30.2%, rgba(255, 255, 255, 0.08) 68.2%, rgba(255, 255, 255, 0.6) 81.89%);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+}
+
+
+/* Typography */
+
+.electric-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: auto;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.3;
+}
+
+.electric-description {
+    opacity: 0.6;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Divider */
+
+.electric-divider {
+    margin-top: auto;
+    border: none;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.1;
+    mask-image: linear-gradient(to right, transparent, black, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black, transparent);
+}
+
+
+/* Compact variant for IdeaCard */
+
+.electric-card-container.electric-compact {
+    border-radius: 16px;
+}
+
+.electric-compact .electric-border-outer,
+.electric-compact .electric-main-card,
+.electric-compact .electric-glow-layer-1,
+.electric-compact .electric-glow-layer-2,
+.electric-compact .electric-overlay-1,
+.electric-compact .electric-overlay-2,
+.electric-compact .electric-background-glow {
+    border-radius: 16px;
+}
+
+.electric-compact .electric-content-top {
+    padding: 16px;
+    padding-bottom: 8px;
+}
+
+.electric-compact .electric-content-bottom {
+    padding: 16px;
+    padding-top: 8px;
+}
+
+.electric-compact .electric-title {
+    font-size: 16px;
+}
+
+.electric-compact .electric-description {
+    font-size: 13px;
+}

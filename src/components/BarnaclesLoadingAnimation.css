@@ -1,0 +1,210 @@
+/* BarnaclesLoadingAnimation.css */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Raleway:wght@400;550&display=swap');
+
+:root {
+  --light: #fff;
+  --dark: #000;
+}
+
+.loading-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  font-family: 'Raleway', sans-serif;
+  background-color: black;
+}
+
+.loading-animation * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.loading-animation img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loading-animation h1 {
+  font-size: 8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.5rem;
+}
+
+.loading-animation p {
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+
+.loading-animation a {
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--light);
+  font-family: 'Oswald', sans-serif;
+  font-size: 7.5rem;
+  font-weight: 600;
+  line-height: 0.9;
+  display: block;
+}
+
+/* 预加载器 - 黑色背景 */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* Changed from 100svh for compatibility */
+  background-color: var(--dark); /* 这里是黑色背景 */
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  will-change: clip-path;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+  background-color: var(--light);
+}
+
+.preloader-images {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25rem;
+  height: 25rem;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  will-change: clip-path;
+  overflow: hidden;
+}
+
+.preloader-images .img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  will-change: clip-path;
+  overflow: hidden;
+}
+
+.preloader-images .img img {
+  position: relative;
+  transform: scale(2);
+  will-change: transform;
+}
+
+.preloader-copy {
+  position: absolute;
+  bottom: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  color: var(--light);
+}
+
+.preloader-header {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(60vh); /* Changed from 60svh */
+  transform-origin: top;
+  will-change: transform;
+  z-index: 3;
+}
+
+.char {
+  display: inline-block;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+
+.preloader-header a .char,
+.preloader-copy p .line {
+  display: inline-block;
+  position: relative;
+  transform: translateY(0);
+  will-change: transform;
+}
+
+/* 响应式设计 */
+@media (max-width: 1000px) {
+  .loading-animation h1 {
+    font-size: 2rem;
+    letter-spacing: 0;
+  }
+  .preloader-images {
+    top: 35%;
+    width: 10rem;
+    height: 10rem;
+  }
+  .preloader-copy {
+    width: 80%;
+  }
+  .preloader-header {
+    transform: translateY(50vh);
+  }
+  .preloader-header a {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .loading-animation h1 {
+    font-size: 4rem;
+    letter-spacing: -0.2rem;
+  }
+  
+  .loading-animation a {
+    font-size: 4rem;
+  }
+  
+  .preloader-images {
+    width: 15rem;
+    height: 15rem;
+  }
+  
+  .preloader-header {
+    top: 20px;
+    left: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loading-animation h1 {
+    font-size: 2.5rem;
+    letter-spacing: -0.1rem;
+  }
+  
+  .loading-animation a {
+    font-size: 2.5rem;
+  }
+  
+  .preloader-images {
+    width: 10rem;
+    height: 10rem;
+  }
+  
+  .preloader-copy p {
+    font-size: 0.6rem;
+  }
+}
